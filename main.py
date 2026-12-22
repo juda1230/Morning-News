@@ -11,7 +11,11 @@ client = genai.Client(api_key=GEMINI_API_KEY)
 RSS_FEEDS = {
     "국제뉴스 (BBC World)": "http://feeds.bbci.co.uk/news/world/rss.xml",
     "세계경제 (CNBC)": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-    "한국 정치 외신 반응 (Google News 영문)": "https://news.google.com/rss/search?q=South+Korea+politics&hl=en-US&gl=US&ceid=US:en"
+   "한국 정치 외신 반응 (Google News 영문)": (
+        "https://news.google.com/rss/search?"
+        "q=South+Korea+politics+-site:koreaherald.com+-site:koreatimes.co.kr+-site:yna.co.kr+-site:koreajoongangdaily.joins.com+-site:english.chosun.com+-site:donga.com+-site:arirang.com"
+        "&hl=en-US&gl=US&ceid=US:en"
+    )
 }
 
 def translate_and_summarize(title, summary):

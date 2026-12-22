@@ -1,0 +1,40 @@
+name: Daily Morning News Update
+
+on:
+  # 매일 한국 시간 아침 7시(UTC 22:00) 자동 실행
+  schedule:
+    - cron: '0 22 * * *'
+  # 원할 때 수동으로도 바로 실행할 수 있게 허용
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 저장소 코드 불러오기
+        uses: actions/checkout@v4
+
+      - name: 파이썬 설치
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 필요한 도구 설치 (feedparser, google-genai)
+        run: pip install feedparser google-genai
+
+      - name: 뉴스 수집 및 번역 실행 (main.py)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python main.py
+
+      - name: 업데이트된 index.html 저장소에 저장
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Update daily morning news" || echo "변경 사항 없음"
+          git push

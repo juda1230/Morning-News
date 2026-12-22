@@ -5,92 +5,255 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>나만의 아침 외신 브리핑</title>
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; background: #f4f6f8; color: #222; margin: 0; padding: 20px; }
-        .container { max-width: 900px; margin: 0 auto; }
-        header { text-align: center; margin-bottom: 30px; }
-        h1 { margin: 0; color: #1a365d; }
-        .date { color: #666; font-size: 14px; margin-top: 6px; }
-        h2 { border-bottom: 2px solid #1a365d; padding-bottom: 6px; color: #1a365d; margin-top: 30px; }
-        .grid { display: grid; gap: 15px; }
-        .card { background: #fff; padding: 18px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-        .content { line-height: 1.6; margin: 0 0 12px 0; font-size: 15px; }
-        .link { color: #2563eb; text-decoration: none; font-size: 13px; font-weight: bold; }
-        .link:hover { text-decoration: underline; }
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --accent: #1d4ed8;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 32px 16px 60px;
+            line-height: 1.65;
+        }
+        .container { max-width: 1040px; margin: 0 auto; }
+        header {
+            text-align: center;
+            padding-bottom: 24px;
+            margin-bottom: 36px;
+            border-bottom: 2px solid var(--text);
+        }
+        .brand { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase; }
+        h1 { margin: 8px 0 6px; font-size: 32px; letter-spacing: -0.02em; }
+        .date { color: var(--muted); font-size: 14px; }
+        .section { margin-bottom: 44px; }
+        .section-header { margin-bottom: 16px; }
+        .badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            background: #eff6ff;
+            padding: 3px 8px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+        h2 { margin: 0; font-size: 21px; color: var(--text); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+        }
+        .card-title { margin: 0 0 10px; font-size: 17px; line-height: 1.45; color: var(--text); }
+        .card-summary { margin: 0 0 16px; font-size: 14.5px; color: #334155; flex-grow: 1; }
+        .read-more {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+            align-self: flex-start;
+        }
+        .read-more:hover { text-decoration: underline; }
+        footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 48px; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
+            <div class="brand">Daily Morning Briefing</div>
             <h1>🌍 나만의 아침 외신 브리핑</h1>
-            <div class="date">2026년 12월 22일 15:20 업데이트</div>
+            <div class="date">2026년 12월 22일 15:50 업데이트</div>
         </header>
         
-        <section>
-            <h2>국제뉴스 (BBC World)</h2>
+        <section class="section">
+            <div class="section-header">
+                <span class="badge">FOREIGN PRESS</span>
+                <h2>국제뉴스 (BBC World)</h2>
+            </div>
             <div class="grid">
                 
-            <div class="card">
-                <p class="content">제목: 미국 의회, 엔비디아 스캔들 계기로 AI 칩 수출 제한 법안 통과시켜<br><br>요약: 미국 의회가 최근 엔비디아 관련 스캔들의 여파로 AI 칩 수출 제한 법안을 통과시켰습니다. 그러나 유럽연합 집행위원회(EC)는 이 법안이 '경제 안보 보장'이라는 공동의 목표에 배치된다며 비판했습니다.</p>
-                <a href="https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss" target="_blank" class="link">원문 기사 읽기 →</a>
-            </div>
+            <article class="card">
+                <h3 class="card-title">미국 의회, 엔비디아 스캔들 여파로 AI 칩 수출 제한 법안 통과</h3>
+                <p class="card-summary">미국 의회가 엔비디아 스캔들 여파로 인공지능(AI) 칩 수출 제한 법안을 통과시켰습니다. 이에 대해 중국 상무부와 유럽연합(EU) 집행위원회는 강력히 비판했으며, 특히 중국은 미국이 강행할 경우 대응 조치에 나서겠다고 경고했습니다.</p>
+                <a href="https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
             
-            <div class="card">
-                <p class="content">제목: '고통받는 도시' 우크라이나 자포리자, 러시아 공습으로 일상이 무너지다<br><br>요약: 전선과 가장 가까운 우크라이나의 대도시 자포리자는 최근 치명적인 러시아의 공습이 급격히 증가하면서 주민들의 일상이 완전히 파괴되는 고통을 겪고 있습니다.</p>
-                <a href="https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss" target="_blank" class="link">원문 기사 읽기 →</a>
-            </div>
+            <article class="card">
+                <h3 class="card-title">'고통받는 도시' 우크라이나인들, 러시아의 공습으로 삶이 뒤집히다</h3>
+                <p class="card-summary">최전선에 가장 인접한 우크라이나의 주요 도시 자포리주자는 최근 치명적인 공습이 급격히 증가하면서 주민들의 평온한 삶이 완전히 파괴되었습니다. 주민들은 끊임없는 공격의 공포 속에서 일상의 큰 혼란과 고통을 겪고 있습니다.</p>
+                <a href="https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
             
-            <div class="card">
-                <p class="content">제목: 아리스토텔레스가 알렉산더 대왕을 가르친 학교 터에서 대형 모자이크 발굴<br><br>요약: 그리스 문화부 장관은 아리스토텔레스가 알렉산더 대왕을 가르쳤던 역사적인 장소에서 고전 시대의 가장 아름다운 모자이크 중 하나가 출토되었다고 밝혔습니다. 이번에 발굴된 대형 모자이크는 고고학적으로 매우 가치 있는 중요한 발견으로 평가받고 있습니다.</p>
-                <a href="https://www.bbc.co.uk/news/articles/c9j3356xl2rno?at_medium=RSS&at_campaign=rss" target="_blank" class="link">원문 기사 읽기 →</a>
-            </div>
+            <article class="card">
+                <h3 class="card-title">알렉산더 대왕이 아리스토텔레스에게 배운 학교 부지에서 대형 모자이크 발굴</h3>
+                <p class="card-summary">그리스 문화부 장관은 알렉산더 대왕이 아리스토텔레스에게 사사했던 학교 부지에서 고대 그리스 시대의 대형 모자이크가 출토되었다고 밝혔습니다. 이번에 발견된 모자이크는 고전기(Classical era)에 제작된 것 중 "가장 아름다운 작품 중 하나"로 평가받고 있습니다.</p>
+                <a href="https://www.bbc.co.uk/news/articles/c9j3356xl2rno?at_medium=RSS&at_campaign=rss" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
             
             </div>
         </section>
         
-        <section>
-            <h2>세계경제 (CNBC)</h2>
+        <section class="section">
+            <div class="section-header">
+                <span class="badge">FOREIGN PRESS</span>
+                <h2>국제뉴스 (New York Times)</h2>
+            </div>
             <div class="grid">
                 
-            <div class="card">
-                <p class="content">제목: 미 하원, 엔비디아 스캔들 여파 속 AI 수출 통제 법안 통과… 트럼프에게로 이관<br><br>요약: 미 하원이 엔비디아 CEO 젠슨 황과 관련된 스캔들의 여파 속에서 중국의 첨단 AI 반도체 접근을 차단하기 위한 수출 통제 법안들을 통과시켰습니다. 해당 법안들은 이제 도널드 트럼프 대통령에게로 넘겨져 최종 처리를 기다리게 되었습니다.</p>
-                <a href="https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html" target="_blank" class="link">원문 기사 읽기 →</a>
-            </div>
+            <article class="card">
+                <h3 class="card-title">이란 군부, 전쟁 자금 조달 위해 국가의 석유 자산을 장악하다</h3>
+                <p class="card-summary">다년간의 공공 지출 분석 결과, 이란 장성들이 비용과 관계없이 생존을 보장할 무기 고을 구축한 과정이 드러났습니다. 그 과정에서 일반 이란 국민들이 막대한 경제적 대가를 치러야 했습니다.</p>
+                <a href="https://www.nytimes.com/2026/12/21/world/middleeast/iran-war-military-budget-oil.html" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
             
-            <div class="card">
-                <p class="content">제목: 트럼프, 상원 국방예산안 부결에 "민주당이 이란에 '희망증서'를 줬다" 비판<br><br>요약: 미국 상원에서 민주당이 트럼프 대통령의 대(對)이란 군사 공격 권한 제한을 추진하면서 연례 국방예산안 처리가 부결되었습니다. 이에 트럼프 대통령은 민주당이 이란에 '희망증서'를 안겨주었다며 강하게 비판했습니다.</p>
-                <a href="https://www.cnbc.com/2026/12/22/us-iran-war-trump-defense-bill-hormuz.html" target="_blank" class="link">원문 기사 읽기 →</a>
-            </div>
+            <article class="card">
+                <h3 class="card-title">러시아와 이란의 무기 거래 중심에 선 억만장자</h3>
+                <p class="card-summary">억만장자 자말딘 파샤예프가 자신의 선박을 이용해 모스크바가 해외로부터 무기와 기술을 확보하도록 도왔습니다. 이는 우크라이나와의 전쟁을 위한 결정적인 물자를 공급하는 역할을 하고 있습니다.</p>
+                <a href="https://www.nytimes.com/2026/12/21/world/europe/dzhamaldin-pashaev-russia-iran-war-weapons.html" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
             
-            <div class="card">
-                <p class="content">제목: 케빈 듀란트, 나이키의 평생 계약 해지에 '큰 충격과 슬픔' 표명<br><br>요약: 나이키가 휴스턴 록케츠의 스타 선수인 케빈 듀란트와의 평생 후원 계약을 해지하며 거의 20년에 걸친 파트너십을 마무리했습니다. 이에 대해 듀란트는 큰 충격과 슬픔을 느낀다는 입장을 밝혔습니다.</p>
-                <a href="https://www.cnbc.com/2026/12/21/nike-ends-lifetime-deal-with-kevin-durant-.html" target="_blank" class="link">원문 기사 읽기 →</a>
-            </div>
+            <article class="card">
+                <h3 class="card-title">이스라엘 국방장관, 트럼프의 평화위원회에 하마스 무장 해제 시한 90일 통보</h3>
+                <p class="card-summary">아비그도르 리베르만 이스라엘 국방장관은 트럼프의 평화위원회에 90일 안에 하마스를 무장 해제할 것을 요구했습니다. 만약 기한 내에 이뤄지지 않는다면 이스라엘이 가용한 모든 수단을 동원해 직접 무장 해제를 실현하겠다고 경고했습니다.</p>
+                <a href="https://www.nytimes.com/2026/12/21/world/middleeast/israel-gaza-eisenkot-liberman-board-of-peace.html" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
             
             </div>
         </section>
         
-        <section>
-            <h2>한국 정치 외신 반응 (Google News 영문)</h2>
+        <section class="section">
+            <div class="section-header">
+                <span class="badge">FOREIGN PRESS</span>
+                <h2>국제뉴스 (The Guardian)</h2>
+            </div>
             <div class="grid">
                 
-            <div class="card">
-                <p class="content">제목: 한국 중앙은행, 정부의 잠재적 이전 계획에 반발 - 파이낸셜 타임스<br><br>요약: <br>한국의 중앙은행이 정부의 잠재적인 청사 이전 계획에 대해 강한 불만을 표명하며 반발하고 있습니다. 이번 갈등은 국가 주요 기관의 이전 논의 과정에서 발생하는 정책적, 행정적 마찰을 보여줍니다.</p>
-                <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE9GNDNIbEJJTGQ1UUo3ZDAwOGNIVkpIUHAzVVdFcVB6bW84MXlfc1hPcDZKU2ZoMjdVT2FKWlNOVzlfTnVlbmtXcHFyZ3JyQmdXeDFuQ2VBWGRrSV9sQldJWFpBQUtSdUYwQ0NoaUx3U2o?oc=5" target="_blank" class="link">원문 기사 읽기 →</a>
-            </div>
+            <article class="card">
+                <h3 class="card-title">케냐, 에티오피아 난민들에게 1월 개교 앞두고 학교 임시 대피소 퇴거 통보</h3>
+                <p class="card-summary">케냐 정부는 내년 1월 학교 수업 재개를 앞두고, 북부 지역 학교에 대피 중인 수천 명의 에티오피아 난민들에게 10일 이내에 본국으로 돌아가거나 다른 캠프로 이동할 것을 통보했습니다. 그러나 난민들은 고국의 폭력 사태가 재발할 것을 두려워하며 귀환을 꺼리고 있어 우려가 커지고 있습니다.</p>
+                <a href="https://www.theguardian.com/world/2026/dec/22/ethiopian-refugees-told-to-leave-school-shelters-in-kenya-after-fleeing-fighting" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
             
-            <div class="card">
-                <p class="content">제목: 트럼프, 주한미군 철수 시사하며 내년 김정은과 만날 것"<br><br>요약: <br>도널드 트럼프 미국 대통령이 주한미군 철수 가능성을 위협하는 동시에, 내년에 김정은 북한 국무위원장과 만날 계획이라고 밝혔습니다. 이번 발언은 향후 북미 관계와 한미 동맹에 상당한 파장을 미칠 것으로 예상됩니다.</p>
-                <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxNaHRsMUR1SWlTMi0wWEZBZlJmX2Z4bF9KSndoSDVjYktPemJGQnJXZUdLV1I4SnJHSlp0a1g0T2RzakxzZzVuU0dpWG53V2ozOFA4bEVSLXUwOC1xdHhlbHVBbUUwd3ZRT0JqbTZyaEhWaDF0eTJlX2c4cnRnSGg5YV9teW93MWZkUlZUYWhmYTJlbzVYMFlMSHFhTFBXTlhXa08zbHE5dEVuelEwSm1jOGN0aVgzQnM3NjBZVEZn?oc=5" target="_blank" class="link">원문 기사 읽기 →</a>
-            </div>
+            <article class="card">
+                <h3 class="card-title">이집트 팝의 제왕 모하메드 무니르, 72세로 별세</h3>
+                <p class="card-summary">이집트의 전설적인 가수이자 아랍 세계의 영향력 있는 음악가 모하메드 무니르가 72세를 일기로 사망했습니다. 그는 누비아 선율과 팝, 재즈 등 다양한 현대 음악을 접목해 세대를 아우르는 큰 사랑을 받았습니다. 이집트 문화부는 그를 독창적인 아티스트로 추모했습니다.</p>
+                <a href="https://www.theguardian.com/world/2026/dec/21/mohamed-mounir-singer-king-of-egyptian-pop-dies" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
             
-            <div class="card">
-                <p class="content">제목: 트럼프, 북한 김정은과 '내년 언젠가' 만날 계획이라고 밝혀 - 뉴욕타임스<br><br>요약: 도널드 트럼프 미국 대통령이 북한의 김정은 국무위원장과 '내년 언젠가' 다시 만날 계획을 가지고 있다고 밝혔습니다. 이번 발언은 향후 북미 간 정상외교 재개 가능성을 시사하는 것으로 주목받고 있습니다.</p>
-                <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxNX3RkaXpWUnNNaGk4Qm4wTXF0dW9Ydlh0ZjBLaHdEaldUQ3BJaF9ZdmNjdmdoM0RmOExHZGEya2JhUEdGZXd5cHJXaFdfajI1YlVGV2EzZEZGTUVYZ3Y0U2J5czdXV0JHWUFFQ1RwZE9jbEptZ0x5bXd1TnBLUmxRMHR2NXVFWFFKVVcxU1U2MHBpQ2Vp?oc=5" target="_blank" class="link">원문 기사 읽기 →</a>
-            </div>
+            <article class="card">
+                <h3 class="card-title">Storm Diane batters Spain with 20-metre waves</h3>
+                <p class="card-summary">번역 중 오류가 발생했습니다. (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}})</p>
+                <a href="https://www.theguardian.com/environment/2026/dec/21/weather-storm-diane-spain-portugal-tanzania-floods" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
             
             </div>
         </section>
         
+        <section class="section">
+            <div class="section-header">
+                <span class="badge">FOREIGN PRESS</span>
+                <h2>세계경제 (CNBC)</h2>
+            </div>
+            <div class="grid">
+                
+            <article class="card">
+                <h3 class="card-title">House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout</h3>
+                <p class="card-summary">번역 중 오류가 발생했습니다. (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}})</p>
+                <a href="https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
+            
+            <article class="card">
+                <h3 class="card-title">트럼프, 상원 국방예산안 부결 후 "민주당이 이란에 '희망증서'를 안겨줬다" 비판</h3>
+                <p class="card-summary">미국 상원에서 트럼프 대통령의 대(對)이란 추가 공격 권한을 제한하려는 민주당의 시도로 인해 연례 국방예산안 처리가 무산되었다. 이에 트럼프 대통령은 민주당이 이란에 희망을 주었다며 강하게 비판했다.</p>
+                <a href="https://www.cnbc.com/2026/12/22/us-iran-war-trump-defense-bill-hormuz.html" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
+            
+            <article class="card">
+                <h3 class="card-title">나이키, 케빈 듀란트와 평생 후원 계약 해지... 듀란트 "충격과 슬픔"</h3>
+                <p class="card-summary">나이키가 휴스턴 로키츠의 스타 선수 케빈 듀란트와의 평생 후원 계약을 해지하며 약 20년 간의 파트너십을 마무리했습니다. 듀란트는 갑작스러운 계약 종료 소식에 큰 충격과 슬픔을 표명했습니다.</p>
+                <a href="https://www.cnbc.com/2026/12/21/nike-ends-lifetime-deal-with-kevin-durant-.html" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
+            
+            </div>
+        </section>
+        
+        <section class="section">
+            <div class="section-header">
+                <span class="badge">FOREIGN PRESS</span>
+                <h2>세계경제 (BBC Business)</h2>
+            </div>
+            <div class="grid">
+                
+            <article class="card">
+                <h3 class="card-title">미국 의회, 엔비디아 스캔들 여파로 AI 칩 수출 제한 법안 통과</h3>
+                <p class="card-summary">미국 의회가 엔비디아 관련 스캔들의 여파로 인공지능(AI) 칩 수출 제한 법안을 통과시켰습니다. 이에 대해 중국과 유럽연합 집행위원회(EC)는 강력히 비판했으며, 특히 중국 상무부는 미국이 법안을 강행할 경우 대응 조치에 나서겠다고 경고했습니다.</p>
+                <a href="https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
+            
+            <article class="card">
+                <h3 class="card-title">미국, 죽음과 전쟁에 대한 예측 시장 베팅을 금지하는 법안 통과</h3>
+                <p class="card-summary">미국 의회가 논란이 된 예측 시장의 베팅에 대한 감시와 비판이 거세지는 가운데, 죽음과 전쟁을 대상으로 한 베팅을 금지하는 법안을 통과시켰다. 사용자들은 이러한 플랫폼을 통해 논란의 여지가 있는 사건들로 수익을 창출하려 한 것으로 나타났다.</p>
+                <a href="https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
+            
+            <article class="card">
+                <h3 class="card-title">'그들이 결국 당신의 상사가 될 수도 있다': 직장 내 로맨스의 위험과 보상</h3>
+                <p class="card-summary">직장 내 로맨스는 수많은 감정적, 직업적 위험에도 불구하고 많은 경우 직장에서 시작됩니다. 이는 향후 경력에 예상치 못한 부담이나 권력 관계의 변화로 이어질 잠재적 위험을 내포하고 있습니다.</p>
+                <a href="https://www.bbc.co.uk/news/articles/cqlymmdy7djko?at_medium=RSS&at_campaign=rss" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
+            
+            </div>
+        </section>
+        
+        <section class="section">
+            <div class="section-header">
+                <span class="badge">FOREIGN PRESS</span>
+                <h2>한국 정치 외신 반응 (주요 외신)</h2>
+            </div>
+            <div class="grid">
+                
+            <article class="card">
+                <h3 class="card-title">한국은행, 정부의 이전 가능성에 대해 강력히 반발</h3>
+                <p class="card-summary">파이낸셜 타임스(FT)는 한국은행이 정부의 청사 이전 가능성에 대해 반대 목소리를 내며 강하게 비판했다고 보도했습니다. 이번 갈등은 국가 주요 기관의 위치 변경을 둘러싼 우려와 정책적 마찰을 보여주고 있습니다.</p>
+                <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE9GNDNIbEJJTGQ1UUo3ZDAwOGNIVkpIUHAzVVdFcVB6bW84MXlfc1hPcDZKU2ZoMjdVT2FKWlNOVzlfTnVlbmtXcHFyZ3JyQmdXeDFuQ2VBWGRrSV9sQldJWFpBQUtSdUYwQ0NoaUx3U2o?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
+            
+            <article class="card">
+                <h3 class="card-title">트럼프, 북한 김정은과 '내년 언젠가' 만날 계획이라고 밝혀 - 뉴욕타임스</h3>
+                <p class="card-summary">도널드 트럼프 미국 대통령이 북한의 김정은 국무위원장과 내년 중 적절한 시점에 다시 만날 계획이라고 밝혔습니다. 뉴욕타임스는 트럼프 대통령이 향후 북미 정상회담 개최 가능성을 시사했다고 보도했습니다.</p>
+                <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxNX3RkaXpWUnNNaGk4Qm4wTXF0dW9Ydlh0ZjBLaHdEaldUQ3BJaF9ZdmNjdmdoM0RmOExHZGEya2JhUEdGZXd5cHJXaFdfajI1YlVGV2EzZEZGTUVYZ3Y0U2J5czdXV0JHWUFFQ1RwZE9jbEptZ0x5bXd1TnBLUmxRMHR2NXVFWFFKVVcxU1U2MHBpQ2Vp?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
+            
+            <article class="card">
+                <h3 class="card-title">모두의 AI: 한국 정부가 지원하는 '모두를 위한 AI' 챗봇 체험기 - BBC</h3>
+                <p class="card-summary">본 기사는 BBC가 한국 정부의 지원을 받아 개발된 '모두의 AI' 챗봇 서비스를 직접 체험하고 평가한 내용을 다루고 있습니다. 한국의 인공지능 기술 발전 현황과 공공 부문 AI 도입의 특징을 조명하고 있습니다.</p>
+                <a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTFAtY2VWTEdMel95bFZrZG9xMC05dEZmVW0ySWh6R0diaC1iNVY3TkhKbmplUVRRZ0xzcGtWMHhUbDcyb1Mzb1V0RHBNN0NCSFg0Qk1WV3Fxblo?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">원문 기사 읽기 →</a>
+            </article>
+            
+            </div>
+        </section>
+        
+        <footer>자동 번역·요약된 해외 주요 언론사 브리핑입니다.</footer>
     </div>
 </body>
 </html>
